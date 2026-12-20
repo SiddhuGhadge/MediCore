@@ -19,7 +19,7 @@ namespace MediCore.Services
             return await _context.Patients.ToListAsync();
         }
 
-        public async Task<Patient> GetPatientById(int id)
+        public async Task<Patient> GetPatientByIdAsync(int id)
         {
             return await _context.Patients.FindAsync(id);
         }
@@ -51,7 +51,7 @@ namespace MediCore.Services
 
         }
 
-        public async Task<bool> DeletePatient(int id)
+        public async Task<bool> DeletePatientAsync(int id)
         {
             var patient = await _context.Patients.FindAsync(id);
             if(patient == null)

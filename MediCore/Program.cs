@@ -1,5 +1,7 @@
-
+using MediCore.Mappings;
 using MediCore.Data;
+using MediCore.Interfaces;
+using MediCore.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace MediCore
@@ -19,6 +21,15 @@ namespace MediCore
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddScoped<IPatientService, PatientService>();
+            builder.Services.AddScoped<IDoctorService, DoctorService>();
+            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+
+            builder.Services.AddAutoMapper(cfg =>
+            {
+                cfg.AddProfile<AppointmentMappingProfile>();
+            });
 
             var app = builder.Build();
 
