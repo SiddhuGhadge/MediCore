@@ -10,6 +10,6 @@ namespace MediCore.Data
 
         }
 
-        DbSet<Patient> Patients { get; set; }
+        public DbSet<Patient> Patients { get; set; }
     }
 }
